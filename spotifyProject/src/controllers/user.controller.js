@@ -4,7 +4,6 @@ import jwt from "jsonwebtoken";
 import bcrypt from "bcryptjs";
 import ApiResponse from "../utils/ApiResponse.js";
 import ApiError from "../utils/ApiError.js";
-import authMiddleware from "../middleware/auth.middleware.js";
 
 const registerUser = asyncHandler(async (req, res) => {
   // 1️⃣ Check fields

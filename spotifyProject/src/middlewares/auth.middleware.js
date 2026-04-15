@@ -11,7 +11,7 @@ const authMiddleware = asyncHandler(async (req, res, next) => {
     }
     const decodedToken = jwt.verify(token, process.env.JWT_SECRET);
     const user = await User.findById(decodedToken._id);
-    if (!user) {
+    if (!["user", "artist"].includes(user.role)) {
       throw new ApiError(401, "Unauthorized");
     }
     req.user = user;

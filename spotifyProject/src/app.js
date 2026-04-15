@@ -2,12 +2,14 @@ import express from "express";
 import cors from "cors";
 import cookieParser from "cookie-parser";
 import dotenv from "dotenv";
-import { registerUserRouter, loginRouter } from "./routes/user.routes.js";
-import globalErrorMiddleware from "./middleware/error.middleware.js";
+import { userRouter } from "./routes/user.routes.js";
+import globalErrorMiddleware from "./middlewares/error.middleware.js";
+import { musicRouter } from "./routes/music.routes.js";
+import authMiddleware from "./middlewares/auth.middleware.js";
 
 dotenv.config({
   // config to load the environment variables
-  path: "../.env",
+  path: "./.env",
 });
 
 const app = express();
@@ -24,10 +26,10 @@ app.use(
   }),
 );
 
-app.use("/api/v1/users", registerUserRouter); //registering the router
 
+app.use("/api/v1/users", userRouter); //user router declared
 
-app.use("/api/v1/users", loginRouter); //registering the router
+app.use("/api/v1/music", authMiddleware, musicRouter); // //music router declared
 
 
 app.use(globalErrorMiddleware);
